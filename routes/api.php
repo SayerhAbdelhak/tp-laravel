@@ -9,3 +9,9 @@ Route::apiResource('products', ProductController::class);
 // GET /api/products/{id} → show() (détail)
 // PUT /api/products/{id} → update() (modifier)
 // DELETE /api/products/{id} → destroy() (supprimer)php artisan route:list
+
+
+
+use App\Http\Controllers\TodoController;
+Route::apiResource('todos', TodoController::class);
+Route::patch('/todos/{id}/complete', [TodoController::class, 'complete']);
