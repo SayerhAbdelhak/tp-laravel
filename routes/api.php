@@ -15,3 +15,8 @@ Route::apiResource('products', ProductController::class);
 use App\Http\Controllers\TodoController;
 Route::apiResource('todos', TodoController::class);
 Route::patch('/todos/{id}/complete', [TodoController::class, 'complete']);
+
+
+use App\Http\Controllers\LoanController;
+Route::apiResource('loans', LoanController::class);
+Route::patch('/loans/{id}/return', [LoanController::class, 'returnLoan']);
