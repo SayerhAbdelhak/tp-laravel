@@ -8,9 +8,35 @@ use Illuminate\Http\Request;
 class LoanController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
-        $loans = Loan::all();
+        $query = Loan::query();
+
+        // --- Filtering ---
+        if ($request->filled('returned')) {
+            $query->where('returned', $request->returned); // 0 or 1
+        }
+
+        if ($request->filled('status')) {
+            $query->where('status', $request->status); // active, returned, overdue
+        }
+
+        if ($request->filled('borrower_name')) {
+            $query->where('borrower_name', 'like', '%' . $request->borrower_name . '%');
+        }
+
+        if ($request->filled('book_title')) {
+            $query->where('book_title', 'like', '%' . $request->book_title . '%');
+        }
+
+        // --- Sorting ---
+        $column = $request->query('column', 'borrowed_at'); // default sort column
+        $sort = $request->query('sort', 'desc');           // default sort direction
+        $query->orderBy($column, $sort);
+
+        // --- Pagination ---
+        $perPage = $request->query('per_page', 5); // default 5 per page
+        $loans = $query->paginate($perPage);
 
         return response()->json([
             'message' => 'Loans list',
